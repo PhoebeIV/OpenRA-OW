@@ -30,14 +30,30 @@ RMBO:
 		Voice: Move
 	Armament@PRIMARY:
 		Weapon: CommandoSniper
+		RequiresCondition: !kitchengun
 	Armament@GARRISONED:
 		Name: garrisoned
 		Weapon: CommandoSniper
 		MuzzleSequence: garrison-muzzle
+		RequiresCondition: !kitchengun
 	Armament@BUS:
 		Name: bus
 		Weapon: CommandoSniper
 		MuzzleSequence: garrison-muzzle
+		RequiresCondition: !kitchengun
+	Armament@PRIMARY_k:
+		Weapon: CommandoKitchenGun
+		RequiresCondition: kitchengun
+	Armament@GARRISONED_k:
+		Name: garrisoned
+		Weapon: CommandoKitchenGun
+		MuzzleSequence: garrison-muzzle
+		RequiresCondition: kitchengun
+	Armament@BUS_k:
+		Name: bus
+		Weapon: CommandoKitchenGun
+		MuzzleSequence: garrison-muzzle
+		RequiresCondition: kitchengun
 	WithInfantryBody:
 		DefaultAttackSequence: shoot
 		StandSequences: stand,stand2
@@ -50,6 +66,12 @@ RMBO:
 		IdleSequences: fpsidle1,fpsidle2,fpsidle3
 		MoveSequence: fpsrun
 		RequiresCondition: fpsdoug
+	WithInfantryBody@kitchen:
+		DefaultAttackSequence: kitshoot
+		StandSequences: kitstand,kitstand2
+		IdleSequences: kitidle1,kitidle2,kitidle3
+		MoveSequence: kitrun
+		RequiresCondition: kitchengun
 	ExternalCondition@PRODUCED:
 		Condition: produced
 	GrantDelayedCondition@produced:
@@ -67,6 +89,9 @@ RMBO:
 	Voiced@2:
 		VoiceSet: CommandoFPSVoice
 		RequiresCondition: fpsdoug
+	Voiced@3:
+		VoiceSet: CommandoKitchenGunVoice
+		RequiresCondition: kitchengun
 	ProducibleWithLevel:
 		Prerequisites: barracks.upgraded
 	RenderSprites:
@@ -74,21 +99,26 @@ RMBO:
 		SoundFiles: ccmon1.aud
 		Interval: 500, 1500
 		Delay: 500, 1500
-		RequiresCondition: !ismoving && !fpsdoug
+		RequiresCondition: !ismoving && z
 	AmbientSound@2:
 		SoundFiles: fpsidle1.aud,fpsidle2.aud,fpsidle3.aud
 		Interval: 500, 1500
 		Delay: 125, 250
 		RequiresCondition: !ismoving && fpsdoug
+	AmbientSound@3:
+		SoundFiles: kitchengun1.aud, kitchengun8.aud
+		Interval: 500, 1500
+		Delay: 125, 250
+		RequiresCondition: !ismoving && kitchengun
 	GrantConditionOnMovement:
 		Condition: ismoving
 	GrantRandomCondition@fpsdoug:
-		Conditions: z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,fpsdoug
+		Conditions: z,z,z,z,z,z,z,z,z,z,z,z,z,z,z,kitchengun,z,z,z,z,fpsdoug,z,z,z,z,z,z,z,z,z,z,z,z
 	DamageMultiplier@fpsdoug:
-		RequiresCondition: fpsdoug
+		RequiresCondition: fpsdoug || kitchengun
 		Modifier: 50
 	FirepowerMultiplier@fpsdoug:
-		RequiresCondition: fpsdoug
+		RequiresCondition: fpsdoug || kitchengun
 		Modifier: 200
 
 TSGHOST:
